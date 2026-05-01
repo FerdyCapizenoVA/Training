@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VA Portfolio Training — May 10 | Ferdy Capizeño VA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --surface: #16181f;
+    --card: #1c1f2a;
+    --border: #2a2d3a;
+    --gold: #e8b44a;
+    --gold-light: #f5d080;
+    --teal: #4ecdc4;
+    --text: #e8e9f0;
+    --muted: #8a8d9e;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14,15,19,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 40%, rgba(232,180,74,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 75% 65%, rgba(78,205,196,0.06) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.25;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 780px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(232,180,74,0.1);
+    border: 1px solid rgba(232,180,74,0.3);
+    color: var(--gold);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .meta-chip .icon { color: var(--teal); font-size: 1rem; }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .scroll-arrow {
+    width: 24px; height: 24px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+    margin-top: -4px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 580px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── TRAINING FLOW ── */
+  .flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .flow-item:not(:last-child) .flow-left::after {
+    content: '';
+    position: absolute;
+    top: 52px;
+    left: 38px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+  .flow-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .flow-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.3s;
+    z-index: 1;
+  }
+  .flow-item:hover .flow-num {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(232,180,74,0.08);
+  }
+  .flow-body {
+    padding: 0 0 2.5rem 1.5rem;
+  }
+  .flow-part {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+  .flow-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .flow-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .flow-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  .tag {
+    background: rgba(78,205,196,0.08);
+    border: 1px solid rgba(78,205,196,0.2);
+    color: var(--teal);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* ── PORTFOLIO OUTLINE ── */
+  #outline { background: var(--surface); }
+  .outline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .outline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .outline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .outline-card:hover {
+    border-color: rgba(232,180,74,0.3);
+    transform: translateY(-3px);
+  }
+  .outline-card:hover::before { opacity: 1; }
+  .card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: rgba(232,180,74,0.15);
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .card-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── CHECKLIST ── */
+  #checklist { background: var(--bg); }
+  .checklist-intro {
+    background: linear-gradient(135deg, rgba(232,180,74,0.06), rgba(78,205,196,0.04));
+    border: 1px solid rgba(232,180,74,0.15);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .checklist-intro strong { color: var(--gold); }
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .check-item:hover { border-color: rgba(78,205,196,0.3); }
+  .check-box {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .check-item.done .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .check-item.done .check-box::after {
+    content: '✓';
+    color: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .check-item.done .check-label { color: var(--muted); text-decoration: line-through; }
+  .check-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 20px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .check-label {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .check-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 8px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    border-radius: 999px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--surface);
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    width: 500px; height: 300px;
+    background: radial-gradient(ellipse, rgba(232,180,74,0.1) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+  .cta-section p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-left: 1rem;
+  }
+  .btn-ghost:hover {
+    background: var(--card);
+    border-color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .flow-item { grid-template-columns: 52px 1fr; }
+    .flow-left::after { left: 24px !important; }
+    .flow-num { width: 32px; height: 32px; font-size: 0.7rem; }
+    .btn-ghost { margin-left: 0; margin-top: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Ferdy Capizeño VA</a>
+  <ul class="nav-links">
+    <li><a href="#flow">Training Flow</a></li>
+    <li><a href="#outline">Portfolio Outline</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📅 May 10, 2025 · Live Training</div>
+    <h1>Build Your VA Portfolio with <em>Claude</em> & GitHub</h1>
+    <p class="hero-sub">A step-by-step live training on how to create, code, and publish your Virtual Assistant portfolio — for free, in one session.</p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="icon">👨‍🏫</span> Trainer: Ferdy Capizeño</span>
+      <span class="meta-chip"><span class="icon">⏱</span> Duration: ~2–3 hrs</span>
+      <span class="meta-chip"><span class="icon">🛠</span> Tools: Claude + GitHub</span>
+      <span class="meta-chip"><span class="icon">💰</span> Cost: Free</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TRAINING FLOW -->
+<section id="flow">
+  <div class="container">
+    <p class="section-label reveal">Training Agenda</p>
+    <h2 class="reveal">How the Training Will Flow</h2>
+    <p class="section-intro reveal">This is the chronological order of what we'll cover live. Every step builds on the last.</p>
+
+    <div class="flow-list">
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">1</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 1 — The Why</div>
+          <div class="flow-title">What is a Portfolio and Why It Matters</div>
+          <div class="flow-desc">We start with context. What a portfolio actually does for a VA — and how it's different from a resume. You'll see a live example of a finished portfolio website.</div>
+          <div class="flow-tags">
+            <span class="tag">Mindset</span>
+            <span class="tag">Portfolio vs Resume</span>
+            <span class="tag">Live Example</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">2</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 2 — The Blueprint</div>
+          <div class="flow-title">What Goes Inside a General VA Portfolio</div>
+          <div class="flow-desc">We'll walk through all 8 sections every strong VA portfolio needs — from your positioning statement down to your call-to-action. No guessing what to include.</div>
+          <div class="flow-tags">
+            <span class="tag">8-Section Outline</span>
+            <span class="tag">Positioning</span>
+            <span class="tag">Services</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">3</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 3 — Preparation</div>
+          <div class="flow-title">Gather Your Information</div>
+          <div class="flow-desc">Students fill out the info-gathering checklist — name, services, tools, bio, contact details, and more. This is what you'll hand to Claude to build your portfolio.</div>
+          <div class="flow-tags">
+            <span class="tag">Checklist</span>
+            <span class="tag">10–15 min activity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">4</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 4 — Tools Setup</div>
+          <div class="flow-title">Create Your Claude Account</div>
+          <div class="flow-desc">We go to claude.ai together. Sign up with email, verify, and get oriented with the free plan. Quick tour of how to talk to Claude effectively.</div>
+          <div class="flow-tags">
+            <span class="tag">claude.ai</span>
+            <span class="tag">Free Plan</span>
+            <span class="tag">Sign Up Walkthrough</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">5</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 5 — The Magic Moment</div>
+          <div class="flow-title">Live Coding with Claude</div>
+          <div class="flow-desc">You'll give Claude your information using a specific prompt structure. Watch as it generates your full HTML portfolio live. We review it together and request edits in real-time.</div>
+          <div class="flow-tags">
+            <span class="tag">Prompt Template</span>
+            <span class="tag">HTML Generation</span>
+            <span class="tag">Live Demo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">6</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 6 — Publishing Setup</div>
+          <div class="flow-title">Create Your GitHub Account</div>
+          <div class="flow-desc">Go to github.com and register. Create a new repository — name it your portfolio name or your full name. Upload the HTML file Claude just created for you.</div>
+          <div class="flow-tags">
+            <span class="tag">github.com</span>
+            <span class="tag">New Repository</span>
+            <span class="tag">File Upload</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">7</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 7 — Go Live!</div>
+          <div class="flow-title">Host with GitHub Pages</div>
+          <div class="flow-desc">In your repo Settings, enable GitHub Pages and set the source to main branch. Within minutes, you'll have a real live URL — completely free — that you can share with clients.</div>
+          <div class="flow-tags">
+            <span class="tag">GitHub Pages</span>
+            <span class="tag">Free Hosting</span>
+            <span class="tag">Live URL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item reveal">
+        <div class="flow-left"><div class="flow-num">8</div></div>
+        <div class="flow-body">
+          <div class="flow-part">Part 8 — Wrap Up</div>
+          <div class="flow-title">Next Steps & Q&A</div>
+          <div class="flow-desc">How to update your portfolio going forward using Claude. Encouragement, action items, and open Q&A. Leave with a live, published portfolio — not a project for "someday."</div>
+          <div class="flow-tags">
+            <span class="tag">How to Update</span>
+            <span class="tag">Q&A</span>
+            <span class="tag">Action Plan</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO OUTLINE -->
+<section id="outline">
+  <div class="container">
+    <p class="section-label reveal">What to Include</p>
+    <h2 class="reveal">The 8-Section VA Portfolio Outline</h2>
+    <p class="section-intro reveal">These are the 8 sections every General VA portfolio should have. Adapt them to your own niche and experience level.</p>
+
+    <div class="outline-grid">
+
+      <div class="outline-card reveal">
+        <div class="card-num">01</div>
+        <div class="card-title">Positioning Statement</div>
+        <div class="card-desc">The very first thing a client reads. Who you help, what you do, and what result you deliver — in one or two clear sentences.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">02</div>
+        <div class="card-title">Short Personal Introduction</div>
+        <div class="card-desc">Not a job history — a human intro. Who you are, your background in VA work, and what makes you someone a client can trust and work with.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">03</div>
+        <div class="card-title">Services You Offer</div>
+        <div class="card-desc">List 3–6 services with brief outcome-focused descriptions. Admin support, calendar management, email handling, research, data entry, customer service — only what you actually want to be hired for.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">04</div>
+        <div class="card-title">Tools & Software</div>
+        <div class="card-desc">Clients want to know you're already familiar with their tools. Google Workspace, Trello, Asana, Notion, Canva, Zoom, Slack, and any CRMs you know.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">05</div>
+        <div class="card-title">Work Samples or Results</div>
+        <div class="card-desc">Show what you've done. No clients yet? Use training outputs, mock projects, personal tasks, or before-and-after examples. Always explain the context.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">06</div>
+        <div class="card-title">Case Study (Optional)</div>
+        <div class="card-desc">One structured scenario: the task, what you did, and what improved. Even one strong case study beats twenty random screenshots.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">07</div>
+        <div class="card-title">Testimonials or Social Proof</div>
+        <div class="card-desc">Client feedback, trainer reviews, course completion, or community recognition. No testimonials yet? Supervisor or mentor feedback works great.</div>
+      </div>
+
+      <div class="outline-card reveal">
+        <div class="card-num">08</div>
+        <div class="card-title">Call to Action</div>
+        <div class="card-desc">Tell the client what to do next. Email, Facebook page, LinkedIn, availability status. Be specific. "Currently accepting 2 new clients" works better than "Contact me."</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="container">
+    <p class="section-label reveal">Before You Talk to Claude</p>
+    <h2 class="reveal">Your Info-Gathering Checklist</h2>
+    <p class="section-intro reveal">Prepare these 12 items first. The more specific your answers, the better Claude can build your portfolio.</p>
+
+    <div class="checklist-intro reveal">
+      <strong>Tip:</strong> Write your answers in a Google Doc or Notepad first. Then copy-paste everything into Claude along with the prompt your trainer will give you.
+    </div>
+
+    <div class="progress-label reveal" id="progress-label">0 of 12 items ready</div>
+    <div class="progress-bar-wrap reveal">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="checklist" id="checklist-items">
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">1</div>
+        <div>
+          <div class="check-label">Full Name & Professional Name</div>
+          <div class="check-note">What you want clients to call you</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">2</div>
+        <div>
+          <div class="check-label">VA Job Title</div>
+          <div class="check-note">e.g. General Virtual Assistant, Admin VA, Executive VA</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">3</div>
+        <div>
+          <div class="check-label">One-Liner Positioning Statement</div>
+          <div class="check-note">Who do you help and what do you do for them?</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">4</div>
+        <div>
+          <div class="check-label">Short Bio (3–5 sentences)</div>
+          <div class="check-note">Your background, experience level, and work ethic</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">5</div>
+        <div>
+          <div class="check-label">List of Services (3–6)</div>
+          <div class="check-note">Only include services you actually want to be hired for</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">6</div>
+        <div>
+          <div class="check-label">Tools You Know (at least 5–8)</div>
+          <div class="check-note">Software you're comfortable using with clients</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">7</div>
+        <div>
+          <div class="check-label">One Work Sample or Project Description</div>
+          <div class="check-note">Training outputs, mock projects, or real tasks are all fine</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">8</div>
+        <div>
+          <div class="check-label">A Testimonial or Feedback Quote</div>
+          <div class="check-note">From a trainer, mentor, classmate, or employer (optional but helpful)</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">9</div>
+        <div>
+          <div class="check-label">Contact Information</div>
+          <div class="check-note">Email, Facebook profile/page, LinkedIn, or preferred platform</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">10</div>
+        <div>
+          <div class="check-label">Availability Statement</div>
+          <div class="check-note">e.g. "Available for part-time remote work" or "Open to 1–2 clients"</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">11</div>
+        <div>
+          <div class="check-label">Profile Photo (Optional)</div>
+          <div class="check-note">Can be added later — Claude will leave a placeholder if not provided</div>
+        </div>
+      </div>
+
+      <div class="check-item reveal" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div class="check-num">12</div>
+        <div>
+          <div class="check-label">Color / Theme Preference</div>
+          <div class="check-note">Dark or light theme, preferred color, or overall vibe</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container" style="position:relative;">
+    <p class="section-label" style="justify-content:center; display:flex;">See You on May 10</p>
+    <h2>Come Prepared. Leave with a Live Portfolio.</h2>
+    <p>Have your checklist ready before the session starts. That's the only homework.</p>
+    <a href="https://forms.gle/mDJY1StszGU9X9Xs7" target="_blank" class="btn">✍️ Register for May 10 Training</a>
+    <br><br>
+    <a href="https://www.facebook.com/FerdycapizenoVA" target="_blank" class="btn btn-ghost">📘 Follow on Facebook</a>
+    <a href="https://ferdycapizenova.com" target="_blank" class="btn btn-ghost" style="margin-top:0;">Visit Website</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Ferdy Capizeño VA · <a href="https://ferdycapizenova.com">ferdycapizenova.com</a> · Training: May 10, 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Checklist toggle
+  function toggle(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done').length;
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = `${done} of ${items.length} items ready`;
+  }
+</script>
+</body>
+</html>
